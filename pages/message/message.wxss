@@ -1,0 +1,12 @@
+.container { padding: 24rpx; }
+.msg-tabs { display: flex; gap: 12rpx; margin-bottom: 20rpx; }
+.msg-tab { padding: 12rpx 30rpx; font-size: 26rpx; color: var(--text-secondary); background: #fff; border-radius: 20rpx; }
+.msg-tab.active { background: var(--primary); color: #fff; font-weight: 500; }
+.msg-item { display: flex; padding: 24rpx; margin-bottom: 12rpx; }
+.msg-dot { width: 14rpx; height: 14rpx; border-radius: 50%; background: var(--border-color); flex-shrink: 0; margin-top: 8rpx; margin-right: 16rpx; }
+.msg-dot.unread { background: var(--primary); }
+.msg-content { flex: 1; }
+.msg-header { display: flex; justify-content: space-between; margin-bottom: 8rpx; }
+.msg-title { font-size: 28rpx; font-weight: 600; color: var(--text-primary); }
+.msg-time { font-size: 22rpx; color: var(--text-hint); }
+.msg-body { font-size: 24rpx; color: var(--text-secondary); line-height: 1.6; display: block; }

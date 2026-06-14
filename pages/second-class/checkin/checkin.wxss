@@ -1,0 +1,22 @@
+.container { padding: 24rpx; padding-bottom: 60rpx; }
+.checkin-header { text-align: center; padding: 40rpx 24rpx; }
+.checkin-title { font-size: 36rpx; font-weight: 700; color: var(--text-primary); margin-bottom: 12rpx; }
+.checkin-sub { font-size: 26rpx; color: var(--text-hint); }
+
+.checkin-actions { padding: 32rpx 24rpx; text-align: center; margin-top: 16rpx; }
+.btn-scan { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1E90FF, #00BFFF); color: #fff; font-size: 32rpx; font-weight: 600; padding: 28rpx 0; border-radius: 16rpx; margin-bottom: 16rpx; }
+.scan-icon { width: 40rpx; height: 40rpx; margin-right: 12rpx; }
+.scan-text { color: #fff; }
+.checkin-tip { font-size: 24rpx; color: var(--text-hint); margin-top: 12rpx; }
+
+.checkin-list { padding: 24rpx; margin-top: 16rpx; }
+.checkin-item { display: flex; align-items: center; padding: 20rpx 0; border-bottom: 1rpx solid var(--border-color); }
+.checkin-item:last-child { border-bottom: none; }
+.checkin-avatar { width: 72rpx; height: 72rpx; border-radius: 50%; background: #e0e0e0; margin-right: 20rpx; }
+.checkin-info { flex: 1; display: flex; flex-direction: column; }
+.checkin-name { font-size: 28rpx; color: var(--text-primary); font-weight: 500; }
+.checkin-time { font-size: 22rpx; color: var(--text-hint); margin-top: 4rpx; }
+.checkin-status { font-size: 24rpx; padding: 8rpx 16rpx; border-radius: 8rpx; }
+.checkin-status.checked { background: #e8f8ee; color: #07c160; }
+.empty-state { text-align: center; padding: 40rpx 0; }
+.empty-text { font-size: 26rpx; color: var(--text-hint); }

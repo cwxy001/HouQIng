@@ -1,0 +1,22 @@
+<view class="container">
+  <picker mode="selector" range="{{sections}}" range-key="name" bindchange="onSectionChange">
+    <view class="section-picker card">{{sections[sectionIndex].name}} ▼</view>
+  </picker>
+  <input class="title-input card" placeholder="请输入标题（最多30字）" value="{{title}}" bindinput="onTitleInput" maxlength="30"/>
+  <textarea class="content-input card" placeholder="分享你的想法..." value="{{content}}" bindinput="onContentInput" maxlength="5000"/>
+  <view class="image-upload">
+    <view class="upload-item" wx:for="{{images}}" wx:key="*this">
+      <image class="upload-img" src="{{item}}" mode="aspectFill"></image>
+      <view class="delete-btn" bindtap="onDeleteImage" data-index="{{index}}">✕</view>
+    </view>
+    <view class="upload-add" bindtap="onAddImage" wx:if="{{images.length < 9}}">
+      <text class="add-icon">+</text>
+      <text class="add-text">{{images.length}}/9</text>
+    </view>
+  </view>
+  <view class="anonymous-switch">
+    <text>匿名发布</text>
+    <switch checked="{{isAnonymous}}" bindchange="onAnonymousChange" color="#1E90FF"/>
+  </view>
+  <view class="btn-primary" bindtap="onPublish">发布</view>
+</view>

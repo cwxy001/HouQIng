@@ -1,0 +1,117 @@
+/* ========================================
+   登录页 · 清透校园
+   ======================================== */
+
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #fff 0%, #f0f7ff 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+.login-card {
+  width: 100%;
+  max-width: 600rpx;
+  background: #fff;
+  border-radius: 28rpx;
+  padding: 56rpx 40rpx;
+  border: 1rpx solid var(--border-color);
+}
+.login-logo {
+  text-align: center;
+  margin-bottom: 48rpx;
+}
+.logo-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 28rpx;
+  margin-bottom: 20rpx;
+}
+.app-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--primary);
+  display: block;
+}
+.app-desc {
+  font-size: 26rpx;
+  color: var(--text-hint);
+  margin-top: 8rpx;
+  display: block;
+}
+
+/* ---- 表单 ---- */
+.form-item {
+  margin-bottom: 28rpx;
+}
+.form-label {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 12rpx;
+}
+.form-input {
+  width: 100%;
+  height: 84rpx;
+  padding: 0 20rpx;
+  background: #f8fafb;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+  border: 1rpx solid var(--border-color);
+  box-sizing: border-box;
+}
+
+/* ---- 按钮 ---- */
+.login-btn {
+  width: 100%;
+  padding: 24rpx 0;
+  font-size: 32rpx;
+  border-radius: 14rpx;
+  margin-top: 10rpx;
+}
+.login-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--primary);
+  margin-top: 20rpx;
+}
+
+.test-hint {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background: #f8fafb;
+  border-radius: 14rpx;
+}
+.test-hint .hint-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12rpx;
+}
+.test-hint .hint-item {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  padding: 6rpx 0;
+  line-height: 1.6;
+}
+
+.wx-login-area {
+  text-align: center;
+  padding: 30rpx 0;
+}
+.wx-login-tip {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 30rpx;
+}
+
+.login-footer {
+  margin-top: 30rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-hint);
+}

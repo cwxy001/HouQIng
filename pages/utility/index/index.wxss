@@ -1,0 +1,93 @@
+/* ========================================
+   钱包充值 · 紧凑版
+   顶部4卡片余额条 + 快捷金额 + 充值按钮
+   ======================================== */
+
+.container { padding: 18rpx 24rpx 60rpx; }
+
+/* ---- 紧凑余额条 ---- */
+.balance-strip { display: flex; gap: 10rpx; margin-bottom: 16rpx; }
+.strip-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 6rpx;
+  border-radius: 14rpx;
+  background: #fff;
+  border: 2rpx solid var(--border-color);
+  transition: all 0.15s;
+}
+.strip-item.active {
+  border-color: var(--primary);
+  background: rgba(30,144,255,0.05);
+  transform: scale(1.04);
+}
+.strip-item.dorm { background: linear-gradient(180deg, #e8f4fd, #fafcff); }
+.strip-item.personal { background: linear-gradient(180deg, #f0faf5, #fafcff); }
+.strip-item.active.dorm { background: rgba(30,144,255,0.08); border-color: var(--primary); }
+.strip-item.active.personal { background: rgba(0,180,42,0.08); border-color: var(--primary); }
+.strip-icon { font-size: 28rpx; display: block; margin-bottom: 4rpx; }
+.strip-name { font-size: 20rpx; color: var(--text-secondary); display: block; margin-bottom: 4rpx; }
+.strip-val { font-size: 28rpx; font-weight: 700; color: var(--text-primary); display: block; }
+
+/* ---- 分区卡片 ---- */
+.section {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 14rpx;
+  border: 1rpx solid var(--border-color);
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+.section-title { font-size: 28rpx; font-weight: 600; color: var(--text-primary); }
+.section-inline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+.section-arrow { font-size: 28rpx; color: var(--text-hint); }
+
+/* ---- 快捷金额 ---- */
+.quick-amounts { display: flex; gap: 14rpx; margin-bottom: 18rpx; }
+.quick-item {
+  flex: 1;
+  padding: 20rpx 10rpx;
+  text-align: center;
+  background: #f8fafb;
+  border-radius: 14rpx;
+  border: 2rpx solid transparent;
+  position: relative;
+}
+.quick-item.selected { border-color: var(--primary); background: rgba(30,144,255,0.04); }
+.quick-val { font-size: 32rpx; font-weight: 700; color: var(--text-primary); display: block; }
+.quick-desc { font-size: 20rpx; color: var(--text-hint); display: block; margin-top: 2rpx; }
+.quick-check {
+  position: absolute; top: 4rpx; right: 6rpx;
+  width: 28rpx; height: 28rpx; line-height: 28rpx; text-align: center;
+  background: var(--primary); color: #fff; font-size: 16rpx; font-weight: 700; border-radius: 50%;
+}
+
+/* ---- 自定义金额 ---- */
+.custom-row {
+  display: flex; align-items: center;
+  margin-bottom: 22rpx;
+  background: #f8fafb;
+  border-radius: 14rpx; padding: 12rpx 20rpx;
+}
+.custom-label { font-size: 26rpx; color: var(--text-secondary); flex-shrink: 0; }
+.custom-input-wrap { flex: 1; display: flex; align-items: center; margin-left: 14rpx; }
+.custom-input { flex: 1; font-size: 28rpx; color: var(--text-primary); text-align: right; }
+.custom-unit { font-size: 24rpx; color: var(--text-hint); margin-left: 6rpx; }
+
+/* ---- 按钮 ---- */
+.full-btn {
+  width: 100%; padding: 22rpx 0;
+  font-size: 30rpx; font-weight: 600;
+  border-radius: 14rpx; background: var(--primary); color: #fff; text-align: center;
+}

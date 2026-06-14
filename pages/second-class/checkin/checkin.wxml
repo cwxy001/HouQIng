@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="card checkin-header">
+    <view class="checkin-title">{{activityTitle}}</view>
+    <view class="checkin-sub">活动签到/签退</view>
+  </view>
+
+  <view class="card checkin-actions">
+    <view class="btn-scan" bindtap="onScanCode">
+      <image class="scan-icon" src="/images/icons/scan.png" mode="aspectFit" wx:if="{{false}}"></image>
+      <text class="scan-text">📷 扫描二维码签到</text>
+    </view>
+    <view class="checkin-tip">点击上方按钮，扫描活动负责人提供的签到二维码</view>
+  </view>
+
+  <view class="card checkin-list">
+    <view class="card-title">已签到人数：{{checkedInList.length}} 人</view>
+    <view class="checkin-item" wx:for="{{checkedInList}}" wx:key="id">
+      <image class="checkin-avatar" src="{{item.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="checkin-info">
+        <text class="checkin-name">{{item.name}}</text>
+        <text class="checkin-time">签到时间：{{item.time}}</text>
+      </view>
+      <view class="checkin-status checked">✓ 已签到</view>
+    </view>
+    <view class="empty-state" wx:if="{{checkedInList.length === 0}}">
+      <text class="empty-text">暂无人签到</text>
+    </view>
+  </view>
+</view>

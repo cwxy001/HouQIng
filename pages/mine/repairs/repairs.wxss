@@ -1,0 +1,8 @@
+.container { padding: 24rpx; }
+.repair-btn { width: 100%; padding: 22rpx 0; font-size: 28rpx; border-radius: 14rpx; margin-bottom: 20rpx; }
+.repair-card { padding: 24rpx; margin-bottom: 14rpx; }
+.repair-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.repair-title { font-size: 28rpx; font-weight: 600; }
+.repair-desc { font-size: 26rpx; color: var(--text-secondary); line-height: 1.6; display: block; margin-bottom: 12rpx; }
+.repair-footer { font-size: 22rpx; color: var(--text-hint); }
+.repair-reply { color: var(--primary); display: block; margin-top: 4rpx; }

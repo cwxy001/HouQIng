@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="menu-list card">
+    <view class="menu-item"><text>消息通知设置</text><switch checked="{{notifyEnabled}}" bindchange="onNotifyChange" color="#1E90FF"/></view>
+    <view class="menu-item"><text>上课提醒</text><switch checked="{{courseRemind}}" bindchange="onCourseRemindChange" color="#1E90FF"/></view>
+    <view class="menu-item"><text>低余额提醒</text><switch checked="{{lowBalanceRemind}}" bindchange="onLowBalanceChange" color="#1E90FF"/></view>
+    <view class="menu-item"><text>设备空闲提醒</text><switch checked="{{deviceRemind}}" bindchange="onDeviceRemindChange" color="#1E90FF"/></view>
+  </view>
+  <view class="menu-list card mt-20">
+    <view class="menu-item"><text>字体大小</text><text class="menu-value">标准</text><image class="arrow-right" src="/images/icon/arrow-right.png"></image></view>
+    <view class="menu-item"><text>隐私设置</text><image class="arrow-right" src="/images/icon/arrow-right.png"></image></view>
+    <view class="menu-item"><text>清除缓存</text><text class="menu-value">{{cacheSize}}</text><image class="arrow-right" src="/images/icon/arrow-right.png"></image></view>
+    <view class="menu-item" bindtap="onAbout"><text>关于我们</text><text class="menu-value">v1.0.0</text><image class="arrow-right" src="/images/icon/arrow-right.png"></image></view>
+  </view>
+</view>

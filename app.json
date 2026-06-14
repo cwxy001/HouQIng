@@ -1,0 +1,87 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/service/service",
+    "pages/forum/forum",
+    "pages/mine/mine",
+    "pages/second-class/list/list",
+    "pages/second-class/detail/detail",
+    "pages/second-class/my-credit/my-credit",
+    "pages/course/course",
+    "pages/course/empty-room/empty-room",
+    "pages/course/exam/exam",
+    "pages/hot-water/index/index",
+    "pages/hot-water/records/records",
+    "pages/resource/map/map",
+    "pages/resource/records/records",
+    "pages/access-card/index/index",
+    "pages/access-card/records/records",
+    "pages/utility/index/index",
+    "pages/utility/records/records",
+    "pages/forum/detail/detail",
+    "pages/forum/publish/publish",
+    "pages/forum/search/search",
+    "pages/mine/orders/orders",
+    "pages/mine/repairs/repairs",
+    "pages/mine/repairs/submit/submit",
+    "pages/second-class/checkin/checkin",
+    "pages/mine/posts/posts",
+    "pages/mine/feedback/feedback",
+    "pages/mine/settings/settings",
+    "pages/mine/info/info",
+    "pages/mine/change-password/change-password",
+    "pages/login/login",
+    "pages/message/message",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1E90FF",
+    "navigationBarTitleText": "智慧校园",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6fa"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1E90FF",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/service/service",
+        "text": "服务",
+        "iconPath": "images/tabbar/service.png",
+        "selectedIconPath": "images/tabbar/service-active.png"
+      },
+      {
+        "pagePath": "pages/forum/forum",
+        "text": "论坛",
+        "iconPath": "images/tabbar/forum.png",
+        "selectedIconPath": "images/tabbar/forum-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tabbar/mine.png",
+        "selectedIconPath": "images/tabbar/mine-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于活动签到定位与蓝牙设备扫描"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "usingComponents": {},
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

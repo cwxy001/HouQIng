@@ -1,0 +1,95 @@
+<!--mine.wxml - 我的 -->
+<view class="container">
+
+  <!-- 个人信息区 -->
+  <view class="profile" bindtap="navigateToInfo">
+    <image class="avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+    <view class="profile-text">
+      <text class="profile-name">{{userInfo.name || '请登录'}}</text>
+      <text class="profile-id" wx:if="{{userInfo.studentId}}">{{userInfo.studentId}}</text>
+    </view>
+    <text class="profile-arrow">→</text>
+  </view>
+
+  <!-- 数据概览 -->
+  <view class="stat-row" wx:if="{{isLogin}}">
+    <view class="stat-item">
+      <text class="stat-val">{{userInfo.dormitory || '-'}}</text>
+      <text class="stat-label">宿舍</text>
+    </view>
+    <view class="stat-div"></view>
+    <view class="stat-item" bindtap="navigateToCredit">
+      <text class="stat-val">{{userInfo.credit || 0}}</text>
+      <text class="stat-label">已获学分 →</text>
+    </view>
+    <view class="stat-div"></view>
+    <view class="stat-item" bindtap="onWalletTap">
+      <text class="stat-val">{{userInfo.balance || 0}}</text>
+      <text class="stat-label">钱包余额</text>
+    </view>
+  </view>
+
+  <!-- 钱包详情弹窗 -->
+  <view class="wallet-modal {{showWallet ? 'show' : ''}}" wx:if="{{showWallet}}">
+    <view class="wallet-mask" bindtap="onCloseWallet"></view>
+    <view class="wallet-panel">
+      <view class="wallet-header">
+        <text class="wallet-title">我的钱包</text>
+        <text class="wallet-close" bindtap="onCloseWallet">✕</text>
+      </view>
+      <view class="wallet-total">
+        <text class="total-label">总余额</text>
+        <text class="total-val">{{userInfo.balance || 0}} 元</text>
+      </view>
+      <view class="wallet-items">
+        <view class="wallet-item">
+          <text class="witem-icon">💡</text>
+          <text class="witem-name">照明电费</text>
+          <text class="witem-val">{{walletDetail.light}} 元</text>
+        </view>
+        <view class="wallet-item">
+          <text class="witem-icon">❄️</text>
+          <text class="witem-name">空调电费</text>
+          <text class="witem-val">{{walletDetail.ac}} 元</text>
+        </view>
+        <view class="wallet-item">
+          <text class="witem-icon">💧</text>
+          <text class="witem-name">水费</text>
+          <text class="witem-val">{{walletDetail.water}} 元</text>
+        </view>
+        <view class="wallet-item">
+          <text class="witem-icon">🍽️</text>
+          <text class="witem-name">饭卡余额</text>
+          <text class="witem-val">{{walletDetail.meal}} 元</text>
+        </view>
+      </view>
+      <view class="wallet-actions">
+        <view class="btn-outline btn-sm" bindtap="goRechargeElectric">宿舍电费</view>
+        <view class="btn-primary btn-sm" bindtap="goRechargePersonal">水费/饭卡</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="grid-menu">
+    <view class="grid-item" wx:for="{{quickMenus}}" wx:key="key" bindtap="onMenuTap" data-key="{{item.key}}">
+      <view class="grid-icon" style="background: {{item.bg}};">
+        <text>{{item.icon}}</text>
+      </view>
+      <text class="grid-label">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-list">
+    <view class="menu-item" wx:for="{{menuList}}" wx:key="key" bindtap="onMenuTap" data-key="{{item.key}}">
+      <text class="menu-icon">{{item.icon}}</text>
+      <text class="menu-name">{{item.name}}</text>
+      <text class="menu-arrow">→</text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" wx:if="{{isLogin}}" bindtap="onLogout">退出登录</view>
+
+</view>

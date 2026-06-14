@@ -1,0 +1,18 @@
+<wxs module="fmt" src="../../../utils/fmt.wxs" />
+<view class="container">
+  <view class="filter-tabs">
+    <view class="f-tab {{filterType === 'day' ? 'active' : ''}}" bindtap="onFilter" data-type="day">日</view>
+    <view class="f-tab {{filterType === 'week' ? 'active' : ''}}" bindtap="onFilter" data-type="week">周</view>
+    <view class="f-tab {{filterType === 'month' ? 'active' : ''}}" bindtap="onFilter" data-type="month">月</view>
+  </view>
+  <view class="record-item card" wx:for="{{records}}" wx:key="id">
+    <view class="record-left">
+      <text class="record-label">{{item.type === 'light' ? '💡' : item.type === 'ac' ? '❄️' : '💧'}} {{item.typeName}}</text>
+      <text class="record-date">{{item.date}}</text>
+    </view>
+    <view class="record-right">
+      <text class="record-amount">-{{fmt.toFixed(item.amount, 2)}}</text>
+      <text class="record-usage">{{item.usage}}{{item.unit}}</text>
+    </view>
+  </view>
+</view>

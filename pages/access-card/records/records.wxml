@@ -1,0 +1,14 @@
+<wxs module="fmt" src="../../../utils/fmt.wxs" />
+<view class="container">
+  <view class="month-stats card">
+    <text class="stats-label">本月消费</text>
+    <text class="stats-value">-{{fmt.toFixed(monthTotal, 2)}} 元</text>
+  </view>
+  <view class="record-item card" wx:for="{{records}}" wx:key="id">
+    <view class="record-left">
+      <text class="record-place">{{item.place}}</text>
+      <text class="record-time">{{item.time}}</text>
+    </view>
+    <text class="record-amount">-{{fmt.toFixed(item.amount, 2)}}</text>
+  </view>
+</view>

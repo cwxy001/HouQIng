@@ -1,0 +1,95 @@
+<wxs module="fmt" src="../../../utils/fmt.wxs" />
+<view class="container">
+
+  <!-- 账户余额 -->
+  <view class="balance-hero">
+    <view class="balance-top">
+      <text class="balance-label">热水账户余额</text>
+      <text class="recharge-btn" bindtap="onRecharge">充值</text>
+    </view>
+    <text class="balance-num">{{fmt.toFixed(balance, 2)}} 元</text>
+  </view>
+
+  <!-- 设备分类 -->
+  <view class="type-tabs">
+    <view class="type-tab {{activeType === 'bath' ? 'on' : ''}}" bindtap="onTypeChange" data-type="bath">
+      <text>🚿 洗澡热水</text>
+    </view>
+    <view class="type-tab {{activeType === 'drink' ? 'on' : ''}}" bindtap="onTypeChange" data-type="drink">
+      <text>🥤 直饮水</text>
+    </view>
+  </view>
+  <view class="type-note" wx:if="{{activeType === 'bath'}}">每寝室独立设备</view>
+  <view class="type-note" wx:if="{{activeType === 'drink'}}">每两层共用（1-2F / 3-4F / 5-6F）</view>
+
+  <!-- 扫描连接 -->
+  <view class="section" wx:if="{{!deviceConnected}}">
+    <view class="scan-area {{scanning ? 'scanning' : ''}}">
+      <image class="bt-icon" src="/images/icon/bluetooth.png"></image>
+      <text class="scan-text">{{scanning ? '正在扫描附近设备...' : '点击扫描连接热水设备'}}</text>
+    </view>
+    <view class="btn-primary full-btn" bindtap="onStartScan" wx:if="{{!scanning}}">开始扫描</view>
+    <view class="btn-outline full-btn" bindtap="onStopScan" wx:if="{{scanning}}">停止扫描</view>
+
+    <view class="device-list" wx:if="{{devices.length > 0}}">
+      <view class="device-item" wx:for="{{devices}}" wx:key="deviceId" bindtap="onConnectDevice" data-device="{{item}}">
+        <view class="device-info">
+          <text class="device-name">{{item.name || item.localName || '未知设备'}}</text>
+          <text class="device-id">{{item.deviceId}}</text>
+        </view>
+        <view class="device-right">
+          <text class="device-signal">{{item.RSSI}}</text>
+          <text class="btn-sm btn-primary">连接</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 控制面板 -->
+  <view class="section" wx:if="{{deviceConnected}}">
+    <view class="panel-header">
+      <text class="panel-device">已连接：{{connectedDeviceName}}</text>
+      <text class="panel-disconnect" bindtap="onDisconnect">断开</text>
+    </view>
+
+    <view class="ctrl-row">
+      <text class="ctrl-label">水温</text>
+      <slider class="ctrl-slider" min="30" max="55" value="{{temperature}}" bindchange="onTempChange" activeColor="#1E90FF" block-size="20"/>
+      <text class="ctrl-value">{{temperature}}°C</text>
+    </view>
+
+    <view class="ctrl-row">
+      <text class="ctrl-label">水流</text>
+      <slider class="ctrl-slider" min="1" max="10" value="{{flowRate}}" bindchange="onFlowChange" activeColor="#10b981" block-size="20"/>
+      <text class="ctrl-value">{{flowRate}}档</text>
+    </view>
+
+    <view class="status-box" wx:if="{{isUsing}}">
+      <view class="status-item">
+        <text class="status-label">本次已用</text>
+        <text class="status-val">{{fmt.toFixed(currentAmount, 2)}} L</text>
+      </view>
+      <view class="status-item">
+        <text class="status-label">预估费用</text>
+        <text class="status-val warn">{{fmt.toFixed(currentCost, 2)}} 元</text>
+      </view>
+      <view class="status-item">
+        <text class="status-label">已用时间</text>
+        <text class="status-val">{{usageDuration}}</text>
+      </view>
+    </view>
+
+    <view class="btn-primary full-btn {{isUsing ? 'stop' : ''}}" bindtap="onToggleWater">
+      {{isUsing ? '停止用水' : '开始用水'}}
+    </view>
+  </view>
+
+  <!-- 消费记录 -->
+  <view class="section" bindtap="navigateToRecords">
+    <view class="section-inline">
+      <text>📊 消费记录</text>
+      <text class="section-arrow">→</text>
+    </view>
+  </view>
+
+</view>

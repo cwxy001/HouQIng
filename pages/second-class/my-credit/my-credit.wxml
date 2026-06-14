@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 学分总览 -->
+  <view class="credit-overview card">
+    <view class="overview-top">
+      <text class="overview-title">第二课堂学分</text>
+      <text class="overview-semester">{{currentSemester}}</text>
+    </view>
+    <view class="credit-circle">
+      <view class="circle-progress">
+        <text class="circle-value">{{earnedCredit}}</text>
+        <text class="circle-total">/{{requiredCredit}}</text>
+      </view>
+      <text class="circle-label">已获学分</text>
+    </view>
+    <view class="credit-progress">
+      <view class="progress-bar-large">
+        <view class="progress-fill-large" style="width: {{earnedCredit / requiredCredit * 100}}%"></view>
+      </view>
+      <text class="progress-percent">完成 {{completionPercent}}%</text>
+    </view>
+  </view>
+
+  <!-- 学分类别明细 -->
+  <view class="card">
+    <view class="card-title">学分类别明细</view>
+    <view class="category-list">
+      <view class="category-row" wx:for="{{creditDetails}}" wx:key="name">
+        <view class="cat-info">
+          <text class="cat-name">{{item.name}}</text>
+          <text class="cat-required">需修 {{item.required}} 学分</text>
+        </view>
+        <view class="cat-progress-wrap">
+          <view class="cat-progress-bar">
+            <view class="cat-progress-fill" style="width: {{item.earned / item.required * 100}}%"></view>
+          </view>
+        </view>
+        <text class="cat-value">{{item.earned}}/{{item.required}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="card">
+    <view class="card-title">最近记录</view>
+    <view class="record-item" wx:for="{{recentRecords}}" wx:key="id">
+      <view class="record-info">
+        <text class="record-name">{{item.title}}</text>
+        <text class="record-date">{{item.date}}</text>
+      </view>
+      <text class="record-credit text-success">+{{item.credit}}</text>
+    </view>
+  </view>
+</view>

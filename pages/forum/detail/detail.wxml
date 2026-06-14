@@ -1,0 +1,51 @@
+<view class="container">
+  <!-- 帖子内容 -->
+  <view class="card post-detail">
+    <view class="post-header">
+      <image class="post-avatar" src="{{post.avatar || '/images/default-avatar.png'}}"></image>
+      <view class="post-user-info">
+        <text class="post-username">{{post.isAnonymous ? '匿名用户' : post.username}}</text>
+        <text class="post-time">{{post.createTime}}</text>
+      </view>
+      <view class="tag tag-primary">{{post.sectionName}}</view>
+    </view>
+    <view class="post-body">
+      <text class="post-title">{{post.title}}</text>
+      <text class="post-text">{{post.content}}</text>
+    </view>
+    <view class="post-images" wx:if="{{post.images && post.images.length > 0}}">
+      <image wx:for="{{post.images}}" wx:key="*this" src="{{item}}" mode="widthFix" class="post-image"></image>
+    </view>
+    <view class="post-actions">
+      <view class="action-btn" bindtap="onLike" style="color: {{isLiked ? '#07c160' : '#ee0a24'}}">❤️ {{post.likeCount}}</view>
+      <view class="action-btn">💬 {{comments.length}}</view>
+      <button class="action-btn share-btn-reset" open-type="share">分享</button>
+      <view class="action-btn" bindtap="onReport">举报</view>
+    </view>
+  </view>
+
+  <!-- 评论列表 -->
+  <view class="card comment-section">
+    <view class="card-title">全部评论 ({{comments.length}})</view>
+    <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+      <image class="comment-avatar" src="{{item.avatar || '/images/default-avatar.png'}}"></image>
+      <view class="comment-body">
+        <view class="comment-top">
+          <text class="comment-name">{{item.username}}</text>
+          <text class="comment-time">{{item.time}}</text>
+        </view>
+        <text class="comment-content">{{item.content}}</text>
+        <view class="comment-footer">
+          <text class="comment-like" bindtap="onLikeComment" data-id="{{item.id}}" style="color: {{item.liked ? '#07c160' : '#ee0a24'}}">❤️ {{item.likeCount || 0}}</text>
+          <text class="comment-reply" bindtap="onReply" data-id="{{item.id}}">回复</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部评论输入 -->
+  <view class="comment-bar safe-area-bottom">
+    <input class="comment-input" placeholder="写下你的评论..." value="{{commentText}}" bindinput="onCommentInput" confirm-type="send" bindconfirm="onSendComment"/>
+    <view class="btn-primary btn-sm" bindtap="onSendComment">发送</view>
+  </view>
+</view>

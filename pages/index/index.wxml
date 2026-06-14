@@ -1,0 +1,113 @@
+<!--index.wxml-->
+<wxs module="fmt" src="../../utils/fmt.wxs" />
+
+<!-- 全幅渐变头部 -->
+<view class="hero">
+  <view class="hero-content">
+    <text class="hero-greeting">智慧校园</text>
+    <text class="hero-subtitle">一站式后勤服务 · 让校园生活更简单</text>
+  </view>
+  <view class="hero-wave"></view>
+</view>
+
+<view class="container">
+
+  <!-- 未登录提示 -->
+  <view class="login-hint" wx:if="{{!isLogin}}" bindtap="goLogin">
+    <text class="login-hint-text">登录后查看个人数据</text>
+    <text class="login-hint-btn">立即登录</text>
+  </view>
+
+  <!-- 快捷功能区 -->
+  <view class="quick-func">
+    <view class="func-item" wx:for="{{quickFunctions}}" wx:key="key" bindtap="onFuncClick" data-key="{{item.key}}">
+      <view class="func-icon" style="background: {{item.bg}};">
+        <text>{{item.icon}}</text>
+      </view>
+      <text class="func-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 以下内容仅登录后显示 -->
+  <block wx:if="{{isLogin}}">
+
+    <!-- 钱包余额 -->
+    <view class="section" bindtap="navigateToUtility">
+      <view class="section-header">
+        <text class="section-title">钱包余额</text>
+        <text class="section-more">充值 →</text>
+      </view>
+      <view class="balance-row">
+        <view class="balance-item">
+          <text class="balance-num {{utilityBalance.light < 10 ? 'text-warning' : ''}}">{{fmt.toFixed(utilityBalance.light, 2)}}</text>
+          <text class="balance-label">照明</text>
+        </view>
+        <view class="balance-item">
+          <text class="balance-num {{utilityBalance.ac < 10 ? 'text-warning' : ''}}">{{fmt.toFixed(utilityBalance.ac, 2)}}</text>
+          <text class="balance-label">空调</text>
+        </view>
+        <view class="balance-item">
+          <text class="balance-num {{utilityBalance.water < 5 ? 'text-warning' : ''}}">{{fmt.toFixed(utilityBalance.water, 2)}}</text>
+          <text class="balance-label">水费</text>
+        </view>
+        <view class="balance-item">
+          <text class="balance-num {{utilityBalance.meal < 10 ? 'text-warning' : ''}}">{{fmt.toFixed(utilityBalance.meal, 2)}}</text>
+          <text class="balance-label">饭卡</text>
+        </view>
+      </view>
+      <view class="low-tip" wx:if="{{hasLowBalance}}">余额偏低，请及时充值</view>
+    </view>
+
+    <view class="section" wx:if="{{upcomingActivity}}" bindtap="navigateToActivity">
+      <view class="section-header">
+        <text class="section-title">即将参加的活动</text>
+        <text class="section-more">学分 →</text>
+      </view>
+      <view class="inline-item">
+        <view class="inline-info">
+          <text class="inline-title">{{upcomingActivity.title}}</text>
+          <text class="inline-sub">{{upcomingActivity.startTime}}</text>
+        </view>
+        <text class="inline-tag">+{{upcomingActivity.credit}} 学分</text>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{pendingBooking}}" bindtap="navigateToResource">
+      <view class="section-header">
+        <text class="section-title">待使用预约</text>
+        <text class="section-more">我的预约 →</text>
+      </view>
+      <view class="inline-item">
+        <view class="inline-info">
+          <text class="inline-title">{{pendingBooking.resourceName}}</text>
+          <text class="inline-sub">{{pendingBooking.time}}</text>
+        </view>
+        <view class="inline-tag status-tag">待使用</view>
+      </view>
+    </view>
+
+    <view class="section" bindtap="navigateToSecondClass">
+      <view class="section-header">
+        <text class="section-title">近期可报名活动</text>
+        <text class="section-more">全部 →</text>
+      </view>
+      <view class="activity-feed">
+        <view class="feed-item" wx:for="{{recentActivities}}" wx:key="id">
+          <view class="feed-left">
+            <text class="feed-title">{{item.title}}</text>
+            <text class="feed-sub">{{item.categoryName}} · {{item.startDate}}</text>
+          </view>
+          <text class="feed-tag">+{{item.credit}}</text>
+        </view>
+      </view>
+    </view>
+
+  </block>
+
+</view>
+
+<!-- 消息通知入口 -->
+<view class="message-entry {{unreadCount > 0 ? 'has-unread' : ''}}" bindtap="navigateToMessage">
+  <image class="message-icon" src="/images/icon/message.png"></image>
+  <view wx:if="{{unreadCount > 0}}" class="badge">{{unreadCount > 99 ? '99+' : unreadCount}}</view>
+</view>

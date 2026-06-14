@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="semester-bar">
+    <text class="semester-text">{{semester}}</text>
+  </view>
+  <view class="exam-list" wx:if="{{exams.length > 0}}">
+    <view class="exam-card card" wx:for="{{exams}}" wx:key="id">
+      <view class="exam-header">
+        <text class="exam-subject">{{item.subject}}</text>
+        <view class="tag tag-primary">{{item.type}}</view>
+      </view>
+      <view class="exam-info">
+        <view class="info-row"><text class="info-label">📅 考试时间</text><text class="info-value">{{item.date}} {{item.time}}</text></view>
+        <view class="info-row"><text class="info-label">📍 考试地点</text><text class="info-value">{{item.location}}</text></view>
+        <view class="info-row"><text class="info-label">🪑 座位号</text><text class="info-value">{{item.seatNo}}</text></view>
+        <view class="info-row"><text class="info-label">🎫 考生号</text><text class="info-value">{{item.examNo}}</text></view>
+        <view class="info-row" wx:if="{{item.note}}"><text class="info-label">📝 备注</text><text class="info-value text-warning">{{item.note}}</text></view>
+      </view>
+    </view>
+  </view>
+  <view class="empty-state" wx:else><text class="empty-text">暂无考试安排</text></view>
+</view>

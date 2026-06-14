@@ -1,0 +1,14 @@
+.container { padding: 24rpx; }
+.filter-card { padding: 24rpx; }
+.picker-row { display: flex; gap: 16rpx; margin-bottom: 20rpx; }
+.picker-item { padding: 14rpx 24rpx; background: var(--bg-page); border-radius: 10rpx; font-size: 26rpx; color: var(--text-primary); text-align: center; flex: 1; }
+.period-select { margin-bottom: 20rpx; }
+.period-label-text { font-size: 26rpx; color: var(--text-secondary); margin-bottom: 10rpx; display: block; }
+.period-tags { display: flex; flex-wrap: wrap; gap: 10rpx; }
+.period-tag { padding: 8rpx 18rpx; font-size: 24rpx; color: var(--text-secondary); background: var(--bg-page); border-radius: 16rpx; }
+.period-tag.active { background: var(--primary); color: #fff; }
+.result-list { margin-top: 16rpx; }
+.room-card { display: flex; justify-content: space-between; align-items: center; padding: 24rpx; margin-bottom: 12rpx; }
+.room-name { font-size: 30rpx; font-weight: 600; display: block; }
+.room-status { font-size: 24rpx; display: block; margin-top: 4rpx; }
+.room-detail { font-size: 24rpx; color: var(--text-hint); }

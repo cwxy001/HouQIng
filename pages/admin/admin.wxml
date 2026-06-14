@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="admin-header card">
+    <text class="admin-title">管理后台</text>
+    <text class="admin-role">后勤处管理员</text>
+  </view>
+
+  <view class="stat-grid">
+    <view class="stat-card card"><text class="stat-num">1,234</text><text class="stat-label">今日活跃用户</text></view>
+    <view class="stat-card card"><text class="stat-num">56</text><text class="stat-label">待审核学分</text></view>
+    <view class="stat-card card"><text class="stat-num">12</text><text class="stat-label">待处理报修</text></view>
+    <view class="stat-card card"><text class="stat-num">3</text><text class="stat-label">违规举报</text></view>
+  </view>
+
+  <view class="admin-menu card">
+    <view class="menu-item" bindtap="onMenuTap" data-key="credit"><text>📋 学分审核</text><image class="arrow-right" src="/images/icon/arrow-right.png"></image></view>
+    <view class="menu-item" bindtap="onMenuTap" data-key="repair"><text>🔧 维修管理</text><image class="arrow-right" src="/images/icon/arrow-right.png"></image></view>
+    <view class="menu-item" bindtap="onMenuTap" data-key="forum"><text>💬 论坛管理</text><image class="arrow-right" src="/images/icon/arrow-right.png"></image></view>
+    <view class="menu-item" bindtap="onMenuTap" data-key="stats"><text>📊 数据统计</text><image class="arrow-right" src="/images/icon/arrow-right.png"></image></view>
+    <view class="menu-item" bindtap="onMenuTap" data-key="admin"><text>👤 账号管理</text><image class="arrow-right" src="/images/icon/arrow-right.png"></image></view>
+    <view class="menu-item" bindtap="onMenuTap" data-key="config"><text>⚙️ 系统配置</text><image class="arrow-right" src="/images/icon/arrow-right.png"></image></view>
+  </view>
+</view>

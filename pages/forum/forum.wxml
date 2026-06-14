@@ -1,0 +1,82 @@
+<!--forum.wxml - 校园论坛 -->
+<view class="container">
+
+  <!-- 未登录提示 -->
+  <view class="login-hint" wx:if="{{!isLogin}}" bindtap="goLogin">
+    <text class="login-hint-text">登录后查看论坛内容</text>
+    <text class="login-hint-btn">立即登录</text>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar" bindtap="onSearch">
+    <text class="search-icon-text">🔍</text>
+    <text class="search-placeholder">搜索帖子...</text>
+  </view>
+
+  <!-- 以下内容仅登录后显示 -->
+  <block wx:if="{{isLogin}}">
+
+  <!-- 板块导航 - 简洁标签 -->
+  <scroll-view class="tabs" scroll-x="true" enhanced show-scrollbar="{{false}}">
+    <view class="tab {{activeSection === 0 ? 'tab-on' : ''}}" bindtap="onSectionChange" data-id="0">推荐</view>
+    <view class="tab {{activeSection === item.id ? 'tab-on' : ''}}" wx:for="{{sections}}" wx:key="id" bindtap="onSectionChange" data-id="{{item.id}}">{{item.name}}</view>
+    <view class="tab tab-plus" bindtap="onShowAdd">+ 添加</view>
+  </scroll-view>
+
+  <!-- 板块添加面板 -->
+  <view class="section-add" wx:if="{{showAddSection}}">
+    <view class="add-title">添加自定义板块</view>
+    <input class="add-input" placeholder="请输入板块名称" value="{{newSectionName}}" bindinput="onNewSectionInput"/>
+    <view class="add-actions">
+      <view class="btn-outline btn-sm" bindtap="onCancelAdd">取消</view>
+      <view class="btn-primary btn-sm" bindtap="onConfirmAdd">添加</view>
+    </view>
+  </view>
+
+  <!-- 帖子列表 -->
+  <view wx:if="{{posts.length > 0}}">
+    <view class="post-card" wx:for="{{posts}}" wx:key="id" bindtap="onPostTap" data-id="{{item.id}}">
+      <!-- 头部 -->
+      <view class="post-top">
+        <image class="post-avatar" src="{{item.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+        <view class="post-meta">
+          <text class="post-user">{{item.isAnonymous ? '匿名用户' : item.username}}</text>
+          <text class="post-time">{{item.createTime}}</text>
+        </view>
+        <text class="post-tag">{{item.sectionName}}</text>
+      </view>
+
+      <!-- 内容 -->
+      <view class="post-body">
+        <text class="post-title">{{item.title}}</text>
+        <text class="post-desc" wx:if="{{item.summary}}">{{item.summary}}</text>
+      </view>
+
+      <!-- 图片 -->
+      <view class="post-imgs" wx:if="{{item.images && item.images.length > 0}}">
+        <image wx:for="{{item.images}}" wx:for-item="img" wx:for-index="idx" wx:key="idx" src="{{img}}" mode="aspectFill" class="post-img {{item.images.length === 1 ? 'img-full' : ''}}"></image>
+      </view>
+
+      <!-- 操作栏 -->
+      <view class="post-actions">
+        <text class="act-item">❤️ {{item.likeCount || 0}}</text>
+        <text class="act-item">💬 {{item.commentCount || 0}}</text>
+        <button class="act-item act-share" open-type="share">↗️ 分享</button>
+      </view>
+    </view>
+
+    <view class="load-more" wx:if="{{hasMore}}" bindtap="loadMore">加载更多</view>
+    <view class="no-more" wx:else>— 没有更多了 —</view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-text">暂无帖子，来发第一个吧</text>
+  </view>
+
+  <!-- 发布按钮 -->
+  <view class="publish-btn" bindtap="onPublish">
+    <text class="publish-icon-text">✎</text>
+  </view>
+
+  </block>
+</view>

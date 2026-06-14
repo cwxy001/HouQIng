@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="msg-tabs">
+    <view class="msg-tab {{activeTab === 'all' ? 'active' : ''}}" bindtap="onTabChange" data-tab="all">全部</view>
+    <view class="msg-tab {{activeTab === 'notice' ? 'active' : ''}}" bindtap="onTabChange" data-tab="notice">通知</view>
+    <view class="msg-tab {{activeTab === 'activity' ? 'active' : ''}}" bindtap="onTabChange" data-tab="activity">活动</view>
+    <view class="msg-tab {{activeTab === 'system' ? 'active' : ''}}" bindtap="onTabChange" data-tab="system">系统</view>
+  </view>
+
+  <view class="msg-list" wx:if="{{messages.length > 0}}">
+    <view class="msg-item card" wx:for="{{messages}}" wx:key="id">
+      <view class="msg-dot {{item.unread ? 'unread' : ''}}"></view>
+      <view class="msg-content">
+        <view class="msg-header">
+          <text class="msg-title">{{item.title}}</text>
+          <text class="msg-time">{{item.time}}</text>
+        </view>
+        <text class="msg-body">{{item.content}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-text">暂无消息</text>
+  </view>
+</view>

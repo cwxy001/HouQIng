@@ -1,0 +1,23 @@
+<wxs module="fmt" src="../../../utils/fmt.wxs" />
+<view class="container">
+  <view class="tab-bar">
+    <view class="t-item {{activeTab === 'all' ? 'active' : ''}}" bindtap="onTab" data-tab="all">全部</view>
+    <view class="t-item {{activeTab === 'recharge' ? 'active' : ''}}" bindtap="onTab" data-tab="recharge">充值</view>
+    <view class="t-item {{activeTab === 'water' ? 'active' : ''}}" bindtap="onTab" data-tab="water">热水</view>
+    <view class="t-item {{activeTab === 'resource' ? 'active' : ''}}" bindtap="onTab" data-tab="resource">预约</view>
+  </view>
+  <view class="order-list">
+    <view class="order-card card" wx:for="{{orders}}" wx:key="id">
+      <view class="order-header">
+        <text class="order-type">{{item.typeName}}</text>
+        <text class="order-status text-success">{{item.status}}</text>
+      </view>
+      <view class="order-info">
+        <text class="order-detail">{{item.detail}}</text>
+        <text class="order-time">{{item.time}}</text>
+      </view>
+      <view class="order-amount">-{{fmt.toFixed(item.amount, 2)}}元</view>
+    </view>
+  </view>
+  <view class="empty-state" wx:if="{{orders.length === 0}}"><text class="empty-text">暂无订单</text></view>
+</view>

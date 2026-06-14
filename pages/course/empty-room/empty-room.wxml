@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="filter-card card">
+    <view class="picker-row">
+      <picker mode="selector" range="{{locations}}" value="{{locationIndex}}" bindchange="onLocationChange">
+        <view class="picker-item">{{locations[locationIndex] || '选择教学楼/楼层'}}</view>
+      </picker>
+    </view>
+    <view class="period-select">
+      <text class="period-label-text">时间段：</text>
+      <view class="period-tags">
+        <view class="period-tag {{selectedPeriod === index ? 'active' : ''}}" wx:for="{{periods}}" wx:key="index" bindtap="onPeriodChange" data-index="{{index}}">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="result-list" wx:if="{{rooms.length > 0}}">
+    <view class="room-card card" wx:for="{{rooms}}" wx:key="*this">
+      <view class="room-left">
+        <text class="room-name">{{item}}</text>
+        <text class="room-status text-success">空闲</text>
+      </view>
+      <view class="room-right">
+        <text class="room-detail">可容纳 {{60 + index * 20}} 人</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-text">选择教学楼和节次后查询</text>
+  </view>
+</view>

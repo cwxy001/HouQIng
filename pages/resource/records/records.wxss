@@ -1,0 +1,7 @@
+.container { padding: 24rpx; }
+.record-item { display: flex; justify-content: space-between; align-items: center; padding: 24rpx; margin-bottom: 12rpx; }
+.record-name { font-size: 28rpx; font-weight: 500; display: block; }
+.record-time { font-size: 24rpx; color: var(--text-hint); display: block; margin-top: 4rpx; }
+.record-right { text-align: right; }
+.record-cost { font-size: 30rpx; font-weight: 600; color: var(--error); display: block; }
+.record-duration { font-size: 22rpx; color: var(--text-hint); margin-top: 4rpx; display: block; }

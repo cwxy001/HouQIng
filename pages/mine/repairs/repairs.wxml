@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="btn-primary repair-btn" bindtap="onNewRepair">+ 提交报修</view>
+  <view class="repair-list" wx:if="{{repairs.length > 0}}">
+    <view class="repair-card card" wx:for="{{repairs}}" wx:key="id">
+      <view class="repair-header">
+        <text class="repair-title">{{item.title}}</text>
+        <view class="tag {{item.status === 'pending' ? 'tag-warning' : item.status === 'processing' ? 'tag-primary' : 'tag-success'}}">{{item.statusText}}</view>
+      </view>
+      <text class="repair-desc">{{item.description}}</text>
+      <view class="repair-footer">
+        <text class="repair-time">{{item.time}}</text>
+        <text class="repair-reply" wx:if="{{item.reply}}">回复：{{item.reply}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="empty-state" wx:else><text class="empty-text">暂无报修记录</text></view>
+</view>

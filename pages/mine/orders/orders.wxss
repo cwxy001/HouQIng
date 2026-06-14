@@ -1,0 +1,12 @@
+.container { padding: 24rpx; }
+.tab-bar { display: flex; gap: 12rpx; margin-bottom: 20rpx; }
+.t-item { padding: 10rpx 24rpx; font-size: 24rpx; color: var(--text-secondary); background: #fff; border-radius: 16rpx; }
+.t-item.active { background: var(--primary); color: #fff; }
+.order-card { padding: 24rpx; margin-bottom: 12rpx; }
+.order-header { display: flex; justify-content: space-between; margin-bottom: 10rpx; }
+.order-type { font-size: 28rpx; font-weight: 500; }
+.order-status { font-size: 24rpx; }
+.order-info { margin-bottom: 10rpx; }
+.order-detail { font-size: 24rpx; color: var(--text-secondary); display: block; }
+.order-time { font-size: 22rpx; color: var(--text-hint); display: block; margin-top: 4rpx; }
+.order-amount { font-size: 32rpx; font-weight: 700; color: var(--error); }

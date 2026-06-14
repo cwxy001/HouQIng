@@ -1,0 +1,7 @@
+.container { padding: 24rpx; }
+.post-item { padding: 24rpx; margin-bottom: 12rpx; }
+.post-header { display: flex; justify-content: space-between; margin-bottom: 10rpx; }
+.post-title { font-size: 28rpx; font-weight: 500; }
+.post-time { font-size: 22rpx; color: var(--text-hint); }
+.post-summary { font-size: 24rpx; color: var(--text-secondary); display: block; margin-bottom: 10rpx; }
+.post-stats { display: flex; gap: 24rpx; font-size: 22rpx; color: var(--text-hint); }

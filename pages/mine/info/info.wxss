@@ -1,0 +1,7 @@
+.container { padding: 24rpx; }
+.info-header { text-align: center; padding: 40rpx; margin-bottom: 20rpx; }
+.info-avatar { width: 140rpx; height: 140rpx; border-radius: 50%; margin-bottom: 20rpx; }
+.info-list { padding: 0; overflow: hidden; margin-bottom: 30rpx; }
+.info-row { display: flex; justify-content: space-between; padding: 24rpx; border-bottom: 1rpx solid var(--border-color); font-size: 28rpx; color: var(--text-primary); }
+.info-row:last-child { border-bottom: none; }
+.info-label { color: var(--text-hint); }

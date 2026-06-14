@@ -1,0 +1,39 @@
+.container { padding: 0; }
+/* ---- 头部 ---- */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 24rpx 16rpx;
+  background: #fff;
+}
+.list-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.my-credit-btn {
+  font-size: 26rpx;
+  color: var(--primary);
+  font-weight: 500;
+}
+.category-tabs { background: #fff; padding: 8rpx 0 16rpx; margin-bottom: 0; }
+.tabs-scroll { white-space: nowrap; padding: 0 24rpx; }
+.tab-item { display: inline-block; padding: 12rpx 28rpx; font-size: 26rpx; color: var(--text-secondary); border-radius: 30rpx; margin-right: 12rpx; background: var(--bg-page); }
+.tab-item.active { background: var(--primary); color: #fff; font-weight: 500; }
+.filter-bar { display: flex; padding: 16rpx 24rpx; background: #fff; gap: 12rpx; margin-bottom: 16rpx; }
+.filter-item { padding: 8rpx 20rpx; font-size: 24rpx; color: var(--text-secondary); border-radius: 20rpx; background: var(--bg-page); }
+.filter-item.filter-active { color: var(--primary); background: rgba(30,144,255,0.08); font-weight: 500; }
+.activity-list { padding: 0 24rpx; }
+.activity-card { padding: 24rpx; margin-bottom: 16rpx; }
+.ac-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14rpx; }
+.ac-credit { font-size: 30rpx; font-weight: 700; color: var(--primary); }
+.ac-body { margin-bottom: 16rpx; }
+.ac-title { font-size: 30rpx; font-weight: 600; color: var(--text-primary); display: block; margin-bottom: 12rpx; }
+.ac-meta { display: flex; justify-content: space-between; margin-bottom: 8rpx; }
+.ac-meta-item { font-size: 24rpx; color: var(--text-secondary); }
+.ac-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16rpx; border-top: 1rpx solid var(--border-color); }
+.ac-progress { flex: 1; margin-right: 20rpx; }
+.progress-bar { height: 8rpx; background: var(--border-color); border-radius: 4rpx; margin-bottom: 6rpx; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); border-radius: 4rpx; }
+.progress-text { font-size: 22rpx; color: var(--text-hint); }

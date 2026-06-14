@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="info-header card">
+    <image class="info-avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}"></image>
+    <view class="btn-outline btn-sm" bindtap="onChangeAvatar">更换头像</view>
+  </view>
+  <view class="info-list card">
+    <view class="info-row"><text class="info-label">学号</text><text>{{userInfo.studentId}}</text></view>
+    <view class="info-row"><text class="info-label">姓名</text><text>{{userInfo.name}}</text></view>
+    <view class="info-row"><text class="info-label">宿舍</text><text>{{userInfo.dormitory}}</text></view>
+    <view class="info-row"><text class="info-label">手机号</text><text>{{userInfo.phone}}</text></view>
+    <view class="info-row"><text class="info-label">角色</text><text>{{userInfo.role === 'student' ? '学生' : userInfo.role === 'dorm_manager' ? '楼层管理员' : '系统管理员'}}</text></view>
+  </view>
+  <view class="btn-outline" bindtap="onChangePassword">修改密码</view>
+</view>

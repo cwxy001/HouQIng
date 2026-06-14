@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="detail-header card">
+    <view class="tag tag-primary">{{detail.categoryName}}</view>
+    <view class="detail-title">{{detail.title}}</view>
+    <view class="detail-credit">可获得 {{detail.credit}} 学分</view>
+  </view>
+
+  <view class="card detail-info">
+    <view class="info-row"><text class="info-label">活动时间</text><text class="info-value">{{detail.startTime}}</text></view>
+    <view class="info-row"><text class="info-label">活动地点</text><text class="info-value">{{detail.location}}</text></view>
+    <view class="info-row"><text class="info-label">主办单位</text><text class="info-value">{{detail.organizer || '校团委'}}</text></view>
+    <view class="info-row"><text class="info-label">报名人数</text><text class="info-value">{{detail.signedCount}}/{{detail.maxCount}}人</text></view>
+    <view class="info-row"><text class="info-label">报名截止</text><text class="info-value text-warning">{{detail.deadline}}</text></view>
+  </view>
+
+  <view class="card credit-progress" wx:if="{{detail.isSignedUp}}">
+    <view class="card-title">学分进度统计</view>
+    <view class="progress-row">
+      <text class="progress-label">报名人数</text>
+      <text class="progress-value">{{detail.signedCount}} / {{detail.maxCount}} 人</text>
+    </view>
+    <view class="progress-row">
+      <text class="progress-label">学分要求</text>
+      <text class="progress-value">{{detail.credit}} 学分</text>
+    </view>
+    <view class="progress-row">
+      <text class="progress-label">签到状态</text>
+      <text class="progress-value {{detail.isCheckedIn ? 'text-success' : 'text-warning'}}">{{detail.isCheckedIn ? '已签到' : '未签到'}}</text>
+    </view>
+  </view>
+
+  <view class="card detail-desc">
+    <view class="card-title">活动详情</view>
+    <text class="desc-content">{{detail.description || '暂无详细说明'}}</text>
+  </view>
+
+  <view class="card detail-notice">
+    <view class="card-title">注意事项</view>
+    <text class="notice-item" wx:for="{{(['请提前10分钟到场','活动现场扫码签到','未签到将扣减信用分'])}}" wx:key="*this">{{index + 1}}. {{item}}</text>
+  </view>
+
+  <view class="bottom-bar safe-area-bottom">
+    <view class="bottom-info">
+      <text class="bottom-count">剩余 {{detail.maxCount - detail.signedCount}} 个名额</text>
+    </view>
+    <view class="bottom-actions">
+      <view class="btn-primary {{detail.status !== 'open' ? 'btn-disabled' : ''}}" wx:if="{{!detail.isSignedUp}}" bindtap="onSignUp">立即报名</view>
+      <block wx:if="{{detail.isSignedUp}}">
+        <view class="btn-secondary btn-checkin" bindtap="onGoCheckin">{{detail.isCheckedIn ? '已签到' : '签到/签退'}}</view>
+        <view class="btn-outline btn-qrcode" wx:if="{{detail.isOrganizer}}" bindtap="onShowOrganizerQR">负责人签到码</view>
+      </block>
+    </view>
+  </view>
+</view>

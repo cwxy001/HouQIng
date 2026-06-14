@@ -1,0 +1,72 @@
+<!--service.wxml - 服务大全 -->
+<view class="container">
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <text class="search-icon-text">🔍</text>
+    <input class="search-input" placeholder="搜索服务名称或关键词..." value="{{keyword}}" bindinput="onSearch" confirm-type="search"/>
+    <text class="search-clear" wx:if="{{keyword.length > 0}}" bindtap="onClearSearch">✕</text>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view wx:if="{{isSearching}}">
+    <view class="search-tip" wx:if="{{searchResults.length === 0}}">
+      <text>未找到与「{{keyword}}」相关的服务</text>
+    </view>
+    <view wx:else>
+      <view class="result-count">找到 {{searchResults.length}} 个服务</view>
+      <view class="service-grid">
+        <view class="service-card" wx:for="{{searchResults}}" wx:key="key" bindtap="onServiceTap" data-key="{{item.key}}">
+          <view class="service-icon" style="background: {{item.bg}};">
+            <text>{{item.icon}}</text>
+          </view>
+          <text class="service-name">{{item.name}}</text>
+          <text class="service-desc">{{item.section}} · {{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 默认分类 -->
+  <view wx:else>
+    <view class="section" wx:if="{{lifeServices.length}}">
+      <text class="section-title">校园生活</text>
+      <view class="service-grid">
+        <view class="service-card" wx:for="{{lifeServices}}" wx:key="key" bindtap="onServiceTap" data-key="{{item.key}}">
+          <view class="service-icon" style="background: {{item.bg}};">
+            <text>{{item.icon}}</text>
+          </view>
+          <text class="service-name">{{item.name}}</text>
+          <text class="service-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{studyServices.length}}">
+      <text class="section-title">学习相关</text>
+      <view class="service-grid">
+        <view class="service-card" wx:for="{{studyServices}}" wx:key="key" bindtap="onServiceTap" data-key="{{item.key}}">
+          <view class="service-icon" style="background: {{item.bg}};">
+            <text>{{item.icon}}</text>
+          </view>
+          <text class="service-name">{{item.name}}</text>
+          <text class="service-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{supportServices.length}}">
+      <text class="section-title">后勤服务</text>
+      <view class="service-grid">
+        <view class="service-card" wx:for="{{supportServices}}" wx:key="key" bindtap="onServiceTap" data-key="{{item.key}}">
+          <view class="service-icon" style="background: {{item.bg}};">
+            <text>{{item.icon}}</text>
+          </view>
+          <text class="service-name">{{item.name}}</text>
+          <text class="service-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

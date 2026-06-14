@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="post-list" wx:if="{{posts.length > 0}}">
+    <view class="post-item card" wx:for="{{posts}}" wx:key="id" bindtap="onPostTap" data-id="{{item.id}}">
+      <view class="post-header">
+        <text class="post-title">{{item.title}}</text>
+        <text class="post-time">{{item.createTime}}</text>
+      </view>
+      <text class="post-summary">{{item.summary}}</text>
+      <view class="post-stats">
+        <text>👍 {{item.likeCount}}</text>
+        <text>💬 {{item.commentCount}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="empty-state" wx:else><text class="empty-text">暂无发布的帖子</text></view>
+</view>

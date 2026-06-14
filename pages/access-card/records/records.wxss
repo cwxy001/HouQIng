@@ -1,0 +1,8 @@
+.container { padding: 24rpx; }
+.month-stats { display: flex; justify-content: space-between; align-items: center; padding: 28rpx 24rpx; margin-bottom: 16rpx; }
+.stats-label { font-size: 28rpx; color: var(--text-secondary); }
+.stats-value { font-size: 36rpx; font-weight: 700; color: var(--error); }
+.record-item { display: flex; justify-content: space-between; align-items: center; padding: 24rpx; margin-bottom: 10rpx; }
+.record-place { font-size: 26rpx; color: var(--text-primary); display: block; }
+.record-time { font-size: 22rpx; color: var(--text-hint); margin-top: 4rpx; display: block; }
+.record-amount { font-size: 28rpx; font-weight: 600; color: var(--error); }

@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="list-header">
+    <text class="list-title">第二课堂</text>
+    <view class="my-credit-btn" bindtap="onMyCredit">我的学分 →</view>
+  </view>
+
+  <view class="category-tabs">
+    <scroll-view scroll-x="true" class="tabs-scroll">
+      <view class="tab-item {{activeCategory === 0 ? 'active' : ''}}" bindtap="onCategoryChange" data-id="0">全部</view>
+      <view class="tab-item {{activeCategory === item.id ? 'active' : ''}}" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryChange" data-id="{{item.id}}">{{item.name}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="filter-bar">
+    <view class="filter-item {{filterStatus === 'all' ? 'filter-active' : ''}}" bindtap="onFilterChange" data-status="all">全部</view>
+    <view class="filter-item {{filterStatus === 'open' ? 'filter-active' : ''}}" bindtap="onFilterChange" data-status="open">可报名</view>
+    <view class="filter-item {{filterStatus === 'closed' ? 'filter-active' : ''}}" bindtap="onFilterChange" data-status="closed">已结束</view>
+  </view>
+
+  <view class="activity-list" wx:if="{{activities.length > 0}}">
+    <view class="activity-card card" wx:for="{{activities}}" wx:key="id" bindtap="onActivityTap" data-id="{{item.id}}">
+      <view class="ac-header">
+        <view class="ac-category tag tag-primary">{{item.categoryName}}</view>
+        <view class="ac-credit">+{{item.credit}} 学分</view>
+      </view>
+      <view class="ac-body">
+        <text class="ac-title">{{item.title}}</text>
+        <view class="ac-meta">
+          <text class="ac-meta-item">🕐 {{item.startTime}}</text>
+          <text class="ac-meta-item">📍 {{item.location}}</text>
+        </view>
+        <view class="ac-meta">
+          <text class="ac-meta-item">👤 已报名 {{item.signedCount}}/{{item.maxCount}}</text>
+          <text class="ac-meta-item">⏰ {{item.deadline}} 截止</text>
+        </view>
+      </view>
+      <view class="ac-footer">
+        <view class="ac-progress">
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{item.signedCount / item.maxCount * 100}}%"></view>
+          </view>
+          <text class="progress-text">{{item.signedCount >= item.maxCount ? '已满' : '剩余' + (item.maxCount - item.signedCount) + '名额'}}</text>
+        </view>
+        <view class="btn-sm {{item.status === 'open' ? 'btn-primary' : 'btn-outline'}}">{{item.status === 'open' ? '立即报名' : item.status === 'upcoming' ? '即将开始' : '已结束'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-text">暂无活动~</text>
+  </view>
+</view>

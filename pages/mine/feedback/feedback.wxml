@@ -1,0 +1,11 @@
+<view class="container">
+  <picker mode="selector" range="{{types}}" bindchange="onTypeChange">
+    <view class="type-picker card">{{types[typeIndex]}} ▼</view>
+  </picker>
+  <textarea class="feedback-input card" placeholder="请详细描述您的意见或建议..." value="{{content}}" bindinput="onContentInput" maxlength="1000"/>
+  <view class="contact-input card">
+    <text class="contact-label">联系方式（选填）</text>
+    <input placeholder="手机号/QQ/微信" value="{{contact}}" bindinput="onContactInput"/>
+  </view>
+  <view class="btn-primary" bindtap="onSubmit">提交反馈</view>
+</view>

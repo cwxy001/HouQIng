@@ -1,0 +1,26 @@
+// WXS 格式化工具，可在 WXML 中直接调用
+// 使用方式: <wxs module="fmt" src="../../utils/fmt.wxs" />  然后 {{fmt.toFixed(value, 2)}}
+
+function toFixed(num, digits) {
+  if (num === undefined || num === null) return '0.00';
+  return Number(num).toFixed(digits);
+}
+
+function toFixedPrice(num) {
+  return toFixed(num, 2);
+}
+
+function formatCountdown(seconds) {
+  if (!seconds || seconds <= 0) return '';
+  var min = Math.floor(seconds / 60);
+  var sec = seconds % 60;
+  if (min <= 0) return sec + '秒';
+  if (sec <= 0) return min + '分钟';
+  return min + '分' + sec + '秒';
+}
+
+module.exports = {
+  toFixed: toFixed,
+  toFixedPrice: toFixedPrice,
+  formatCountdown: formatCountdown
+};

@@ -1,0 +1,6 @@
+.container { padding: 24rpx; }
+.type-picker { padding: 24rpx; font-size: 28rpx; color: var(--text-primary); margin-bottom: 16rpx; }
+.feedback-input { padding: 24rpx; font-size: 28rpx; min-height: 300rpx; margin-bottom: 16rpx; width: 100%; box-sizing: border-box; }
+.contact-input { padding: 24rpx; margin-bottom: 30rpx; }
+.contact-label { font-size: 24rpx; color: var(--text-hint); display: block; margin-bottom: 10rpx; }
+.contact-input input { font-size: 28rpx; }

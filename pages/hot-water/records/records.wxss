@@ -1,0 +1,10 @@
+.container { padding: 24rpx; }
+.filter-bar { margin-bottom: 20rpx; }
+.picker-btn { padding: 14rpx 24rpx; background: #fff; border-radius: 12rpx; font-size: 26rpx; color: var(--text-primary); display: inline-block; }
+.record-item { display: flex; justify-content: space-between; align-items: center; padding: 24rpx; margin-bottom: 12rpx; }
+.record-type { font-size: 28rpx; font-weight: 500; display: block; }
+.record-time { font-size: 24rpx; color: var(--text-hint); display: block; margin-top: 4rpx; }
+.record-device { font-size: 22rpx; color: var(--text-hint); display: block; margin-top: 2rpx; }
+.record-right { text-align: right; }
+.record-cost { font-size: 30rpx; font-weight: 600; color: var(--error); display: block; }
+.record-amount { font-size: 22rpx; color: var(--text-hint); margin-top: 4rpx; display: block; }

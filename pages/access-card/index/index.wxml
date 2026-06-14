@@ -1,0 +1,38 @@
+<wxs module="fmt" src="../../../utils/fmt.wxs" />
+<view class="container">
+  <!-- 动态二维码 -->
+  <view class="qr-card card">
+    <text class="qr-tip">门禁 / 饭卡动态码（20秒刷新）</text>
+    <view class="qr-code">
+      <image class="qr-img" src="/images/qrcode-placeholder.png"></image>
+      <view class="qr-refresh" bindtap="onRefreshQR">
+        <text class="refresh-text">{{countdown}}s</text>
+      </view>
+    </view>
+    <text class="qr-hint">靠近门禁读卡器或食堂POS机扫码</text>
+  </view>
+
+  <!-- 状态操作 -->
+  <view class="card status-actions">
+    <view class="action-row" bindtap="onShowRecords">
+      <text>📋 消费记录</text>
+      <image class="arrow-right" src="/images/icon/arrow-right.png"></image>
+    </view>
+    <view class="action-row {{cardStatus === 'lost' ? 'lost' : ''}}" bindtap="onToggleLost">
+      <text>{{cardStatus === 'lost' ? '🔓 解除挂失' : '🔒 挂失饭卡'}}</text>
+      <text class="action-status">{{cardStatus === 'normal' ? '正常' : '挂失中'}}</text>
+    </view>
+  </view>
+
+  <!-- 最近消费 -->
+  <view class="card">
+    <view class="card-title">最近消费</view>
+    <view class="consume-item" wx:for="{{recentRecords}}" wx:key="id">
+      <view class="consume-left">
+        <text class="consume-place">{{item.place}}</text>
+        <text class="consume-time">{{item.time}}</text>
+      </view>
+      <text class="consume-amount">-{{fmt.toFixed(item.amount, 2)}}</text>
+    </view>
+  </view>
+</view>

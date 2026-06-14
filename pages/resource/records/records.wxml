@@ -1,0 +1,14 @@
+<wxs module="fmt" src="../../../utils/fmt.wxs" />
+<view class="container">
+  <view class="record-item card" wx:for="{{records}}" wx:key="id">
+    <view class="record-left">
+      <text class="record-name">{{item.type === 'washer' ? '🧺' : item.type === 'dryer' ? '🌀' : '💨'}} {{item.name}}</text>
+      <text class="record-time">{{item.time}}</text>
+    </view>
+    <view class="record-right">
+      <text class="record-cost">-{{fmt.toFixed(item.cost, 2)}}</text>
+      <text class="record-duration">{{item.duration}}</text>
+    </view>
+  </view>
+  <view class="empty-state" wx:if="{{records.length === 0}}"><text class="empty-text">暂无使用记录</text></view>
+</view>

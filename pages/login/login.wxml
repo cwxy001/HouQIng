@@ -1,0 +1,38 @@
+<view class="login-container">
+  <view class="login-card">
+    <view class="login-logo">
+      <image class="logo-img" src="/images/logo.png"></image>
+      <text class="app-name">智慧校园</text>
+      <text class="app-desc">一站式后勤服务平台</text>
+    </view>
+
+    <view class="login-form" wx:if="{{step === 1}}">
+      <view class="form-item">
+        <text class="form-label">学号</text>
+        <input class="form-input" placeholder="请输入学号" value="{{studentId}}" bindinput="onStudentIdInput"/>
+      </view>
+      <view class="form-item">
+        <text class="form-label">密码</text>
+        <input class="form-input" placeholder="请输入教务系统密码" password="{{true}}" value="{{password}}" bindinput="onPasswordInput"/>
+      </view>
+      <view class="btn-primary login-btn" bindtap="onLogin">登 录</view>
+      <view class="login-tip" bindtap="onShowHint">首次登录将自动绑定微信账号 · 点击查看测试账号</view>
+      <view class="test-hint" wx:if="{{showHint}}">
+        <view class="hint-title">点击账号自动填入</view>
+        <view class="hint-item" wx:for="{{testAccounts}}" wx:key="*this" bindtap="onQuickFill" data-account="{{item}}">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="login-form" wx:if="{{step === 2}}">
+      <view class="wx-login-area">
+        <text class="wx-login-tip">授权微信登录以完成绑定</text>
+        <button class="btn-primary login-btn" open-type="getPhoneNumber" bindgetphonenumber="onGetPhoneNumber">微信手机号授权</button>
+        <button class="btn-primary login-btn" bindtap="onWxLogin">微信一键登录</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="login-footer">
+    <text>登录即表示同意《用户协议》和《隐私政策》</text>
+  </view>
+</view>

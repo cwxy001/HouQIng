@@ -1,0 +1,106 @@
+<wxs module="fmt" src="../../../utils/fmt.wxs" />
+<view class="container">
+  <view class="page-title">公共资源</view>
+
+  <!-- 楼层选择 -->
+  <scroll-view class="floor-tabs" scroll-x="true">
+    <view class="floor-tab {{currentFloor === item ? 'active' : ''}}" wx:for="{{['1F','2F','3F','4F','5F','6F']}}" wx:key="*this" bindtap="onFloorChange" data-floor="{{item}}">{{item}}</view>
+  </scroll-view>
+
+  <!-- 空楼层提示 -->
+  <view class="empty-floor card" wx:if="{{washerList.length === 0 && dryerList.length === 0 && hairDryerList.length === 0}}">
+    <text class="empty-floor-text">本层暂无公共资源设备</text>
+  </view>
+
+  <!-- 洗衣机区域 -->
+  <view class="resource-section card" wx:if="{{washerList.length > 0}}">
+    <view class="section-title">🧺 洗衣机</view>
+    <view class="resource-grid">
+      <view class="resource-node {{item.status}}" wx:for="{{washerList}}" wx:key="id" bindtap="onResourceTap" data-resource="{{item}}">
+        <view class="node-icon">🧺</view>
+        <text class="node-name">{{item.name}}</text>
+        <view class="node-status {{item.status}}">{{statusText[item.status]}}</view>
+        <text class="node-countdown" wx:if="{{item.status === 'IN_USE' && item.remainingSeconds > 0}}">⏱ {{fmt.formatCountdown(item.remainingSeconds)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 烘干机区域 -->
+  <view class="resource-section card" wx:if="{{dryerList.length > 0}}">
+    <view class="section-title">🌀 烘干机</view>
+    <view class="resource-grid">
+      <view class="resource-node {{item.status}}" wx:for="{{dryerList}}" wx:key="id" bindtap="onResourceTap" data-resource="{{item}}">
+        <view class="node-icon">🌀</view>
+        <text class="node-name">{{item.name}}</text>
+        <view class="node-status {{item.status}}">{{statusText[item.status]}}</view>
+        <text class="node-countdown" wx:if="{{item.status === 'IN_USE' && item.remainingSeconds > 0}}">⏱ {{fmt.formatCountdown(item.remainingSeconds)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 吹风机区域 -->
+  <view class="resource-section card" wx:if="{{hairDryerList.length > 0}}">
+    <view class="section-title">💨 吹风机</view>
+    <view class="resource-grid">
+      <view class="resource-node {{item.status}}" wx:for="{{hairDryerList}}" wx:key="id" bindtap="onResourceTap" data-resource="{{item}}">
+        <view class="node-icon">💨</view>
+        <text class="node-name">{{item.name}}</text>
+        <view class="node-status {{item.status}}">{{statusText[item.status]}}</view>
+        <text class="node-countdown" wx:if="{{item.status === 'IN_USE' && item.remainingSeconds > 0}}">⏱ {{fmt.formatCountdown(item.remainingSeconds)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图例 -->
+  <view class="legend card">
+    <view class="legend-item"><view class="legend-dot idle"></view><text>空闲</text></view>
+    <view class="legend-item"><view class="legend-dot inuse"></view><text>使用中</text></view>
+    <view class="legend-item"><view class="legend-dot fault"></view><text>故障</text></view>
+  </view>
+</view>
+
+<!-- 设备详情弹窗 -->
+<view class="resource-modal {{showModal ? 'show' : ''}}" wx:if="{{selectedResource}}">
+  <view class="modal-mask" bindtap="onCloseModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">{{selectedResource.type === 'washer' ? '🧺' : selectedResource.type === 'dryer' ? '🌀' : '💨'}} {{selectedResource.name}}</text>
+      <view class="tag tag-{{selectedResource.status === 'IDLE' ? 'success' : selectedResource.status === 'IN_USE' ? 'warning' : 'error'}}">{{statusText[selectedResource.status]}}</view>
+    </view>
+    <view class="modal-body">
+      <view class="modal-row"><text class="modal-label">位置</text><text>{{selectedResource.location}}</text></view>
+      <view class="modal-row" wx:if="{{selectedResource.status === 'IN_USE' && selectedResource.remainingSeconds > 0}}">
+        <text class="modal-label">剩余时间</text>
+        <text class="text-warning countdown-text">{{fmt.formatCountdown(selectedResource.remainingSeconds)}}</text>
+      </view>
+
+      <!-- 模式选择 -->
+      <view class="mode-section" wx:if="{{selectedResource.status === 'IDLE'}}">
+        <view class="mode-title">请选择使用模式</view>
+        <view class="mode-list">
+          <view class="mode-card {{selectedMode === index ? 'selected' : ''}}" wx:for="{{selectedResource.modes}}" wx:key="name" bindtap="onModeSelect" data-index="{{index}}">
+            <view class="mode-card-icon">{{item.icon}}</view>
+            <view class="mode-card-info">
+              <text class="mode-card-name">{{item.name}}</text>
+              <text class="mode-card-detail">{{item.price}}元 / {{item.duration}}分钟</text>
+            </view>
+            <view class="mode-card-check" wx:if="{{selectedMode === index}}">✓</view>
+          </view>
+        </view>
+        <view class="duration-stack" wx:if="{{selectedResource.type === 'hair_dryer' && selectedMode !== undefined}}">
+          <text class="duration-label">已选：{{hairDryerCount}} × 3分钟 = {{hairDryerCount * 0.5}}元</text>
+          <view class="duration-btns">
+            <view class="btn-outline btn-sm" bindtap="onDurationReduce">-</view>
+            <text class="duration-num">{{hairDryerCount}}</text>
+            <view class="btn-outline btn-sm" bindtap="onDurationAdd">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <view class="btn-outline btn-sm" wx:if="{{selectedResource.status === 'FAULT'}}" bindtap="onReportFault">故障申报</view>
+      <view class="btn-primary btn-sm" wx:if="{{selectedResource.status === 'IDLE' && selectedMode !== undefined}}" bindtap="onStartUse">✓ 开始使用</view>
+      <view class="btn-outline btn-sm" bindtap="onCloseModal">关闭</view>
+    </view>
+  </view>
+</view>
